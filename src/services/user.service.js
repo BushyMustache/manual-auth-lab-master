@@ -38,3 +38,5 @@ export const createUser = async (username, plainPassword, role = "user") => {
         throw err;
     }
 };
+
+export const validatePassword = async (plainPassword, storedHash) => await bcrypt.compare(plainPassword, storedHash);

@@ -12,7 +12,11 @@ router.post("/login", authCtl.login);
 router.get("/register", authCtl.registerPage);
 router.post("/register", authCtl.register);
 
-router.get("/dashboard", pageCtl.dashboardPage);
-router.get("/admin", pageCtl.adminPage);
+router.get("/dashboard", authCtl.isLoggedIn, pageCtl.dashboardPage);
+
+// redirects to dashboard for some reason after successfully logging in but allows access to admin page when visiting /admin
+router.get("/admin", authCtl.isLoggedIn, authCtl.hasRole("admin"), pageCtl.adminPage);
+
+router.get("/logout", authCtl.logout);
 
 export default router;
